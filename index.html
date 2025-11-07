@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobs Portal - Kenya & International</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 {
+    color: #333;
+  }
+  p.description {
+    font-size: 16px;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto 20px auto;
+  }
+  .job {
+    background-color: #fff;
+    margin: 10px auto;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 700px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  .job button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .job button:hover {
+    background-color: #0056b3;
+  }
+  .thank-you {
+    color: green;
+    font-weight: bold;
+    margin-top: 10px;
+  }
+  .job-details {
+    text-align: left;
+  }
+  .payment-number {
+    color: blue;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>Jobs Portal - Kenya & International</h1>
+<p class="description">
+  Browse high-paying and entry-level jobs in Kenya, Qatar, Dubai, and Saudi Arabia. Click "Apply" to pay 350 Ksh and talk to the job owner quickly.
+</p>
+
+<div id="jobsContainer"></div>
+
+<script>
+// List of specific jobs
+const specificJobs = [
+  "Watchman",
+  "Housemaid",
+  "Housekeeping / Cleaning Staff – Hotels, resorts, or private homes",
+  "Farm / Agricultural Work – Planting, harvesting, picking fruits or vegetables",
+  "Construction Laborer – Carrying materials, site cleaning, basic manual tasks",
+  "Factory / Assembly Line Worker – Simple repetitive manufacturing tasks",
+  "Restaurant / Kitchen Helper – Dishwashing, food prep, cleaning",
+  "Waiter / Waitress / Server Assistant – Assisting in cafes, restaurants, hotels",
+  "Warehouse / Packing Worker – Sorting, packing, loading, and unloading goods",
+  "Delivery / Driver Assistant – Helping delivery drivers or loaders",
+  "Caretaker / Elderly Home Assistant – Basic care, cleaning, and support",
+  "Retail / Store Assistant – Stocking shelves, cleaning, cashier support"
+];
+
+// Locations
+const kenyaLocations = ["Nairobi", "Nakuru", "Eldoret"];
+const qatarLocations = ["Doha", "Al Wakrah", "Al Khor", "Al Rayyan", "Umm Salal"];
+const dubaiLocations = ["Downtown Dubai", "Marina", "Jumeirah", "Deira", "Bur Dubai"];
+const saudiLocations = ["Riyadh", "Jeddah", "Dammam", "Mecca", "Medina"];
+
+const jobs = [];
+
+// Function to add jobs for a country
+function addJobs(countryLocations, minSalary, maxSalary, currency, count) {
+  for(let i=0; i<count; i++){
+    const title = specificJobs[i % specificJobs.length];
+    const location = countryLocations[Math.floor(Math.random() * countryLocations.length)];
+    let salary = Math.floor(Math.random() * (maxSalary - minSalary + 1)) + minSalary;
+    salary = currency === "Ksh" ? salary.toLocaleString() + " Ksh" : "$" + salary.toLocaleString();
+    
+    jobs.push({
+      title: title,
+      location: location,
+      details: `We are hiring a ${title} in ${location}. Basic requirements: experience in the field and good work ethic.`,
+      salary: salary
+    });
+  }
+}
+
+// Add jobs for each country
+addJobs(kenyaLocations, 10000, 30000, "Ksh", 80);   // Kenya
+addJobs(qatarLocations, 1000, 4000, "USD", 50);     // Qatar
+addJobs(dubaiLocations, 1200, 4500, "USD", 40);     // Dubai
+addJobs(saudiLocations, 900, 3500, "USD", 30);      // Saudi Arabia
+
+const paymentNumber = "0742224384";
+const jobsContainer = document.getElementById('jobsContainer');
+
+jobs.forEach((job, index) => {
+  const jobDiv = document.createElement('div');
+  jobDiv.className = 'job';
+  jobDiv.innerHTML = `
+    <div class="job-details">
+      <h3>${job.title}</h3>
+      <p><strong>Location:</strong> ${job.location}</p>
+      <p><strong>Salary:</strong> ${job.salary}</p>
+      <p>${job.details}</p>
+      <button onclick="applyJob(${index})">Apply (350 Ksh)</button>
+      <div class="thank-you" id="thankYou${index}" style="display:none;">
+        Pay 350 Ksh to: <span class="payment-number">${paymentNumber}</span> to talk to the owner
+      </div>
+    </div>
+  `;
+  jobsContainer.appendChild(jobDiv);
+});
+
+function applyJob(index){
+  document.getElementById(`thankYou${index}`).style.display = 'block';
+}
+</script>
+
+</body>
+</html>
